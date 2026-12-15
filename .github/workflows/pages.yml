@@ -21,6 +21,16 @@ jobs:
           mkdir -p /tmp/yt-atlas-check
           node -e 'const fs=require("fs"),g=require("./assets/generator.js"),t=Object.fromEntries(Object.entries({setup:"setup.ps1",dispatch:"yt.ps1",auto:"yt-auto.ps1",update:"update.ps1"}).map(([k,v])=>[k,fs.readFileSync("templates/"+v,"utf8")]));for(const [k,v] of Object.entries(g.bundle(g.preset(require("./data/presets.json").at(-1)),t)))fs.writeFileSync("/tmp/yt-atlas-check/"+k,v)'
           pwsh -NoProfile -Command 'Get-ChildItem /tmp/yt-atlas-check/*.ps1 | ForEach-Object { $tokens=$null; $errors=$null; [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$tokens,[ref]$errors); if($errors.Count){$errors | Format-List; throw "Script syntax error: $_"} }'
+      - name: Browser and ZIP smoke tests
+        run: |
+          npm install --prefix "$RUNNER_TEMP/atlas-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/atlas-browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8765 > /tmp/atlas-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/atlas-browser/node_modules" node tests/browser-smoke.cjs
+          python3 -c 'import zipfile; z=zipfile.ZipFile("/tmp/yt-atlas-browser.zip"); assert z.testzip() is None; assert "setup.ps1" in z.namelist() and "yt-auto.ps1" in z.namelist()'
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p _site
