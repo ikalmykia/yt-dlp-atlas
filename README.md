@@ -1,2 +1,3 @@
-# yt-dlp-atlas
-Interactive yt-dlp setup and configuration manager
+# YT-DLP Atlas
+
+Windows configuration generator. Work in progress.

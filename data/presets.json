@@ -1,0 +1,63 @@
+[
+  {
+    "id": "minimal",
+    "name": {
+      "ru": "Минимальный",
+      "en": "Minimal"
+    },
+    "profiles": [
+      "video"
+    ],
+    "personal": false
+  },
+  {
+    "id": "universal",
+    "name": {
+      "ru": "Универсальный",
+      "en": "Universal"
+    },
+    "profiles": [
+      "video",
+      "h264",
+      "audio",
+      "mp3"
+    ],
+    "personal": false
+  },
+  {
+    "id": "personal",
+    "name": {
+      "ru": "Наша конфигурация",
+      "en": "Original setup"
+    },
+    "profiles": [
+      "video",
+      "h264",
+      "audio",
+      "auto"
+    ],
+    "personal": true
+  },
+  {
+    "id": "full",
+    "name": {
+      "ru": "Максимальный",
+      "en": "Full"
+    },
+    "profiles": [
+      "video",
+      "h264",
+      "4k",
+      "1080",
+      "720",
+      "audio",
+      "mp3",
+      "auto",
+      "playlist",
+      "subs",
+      "stable",
+      "formats"
+    ],
+    "personal": false
+  }
+]

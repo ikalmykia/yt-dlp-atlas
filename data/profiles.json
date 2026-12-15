@@ -1,0 +1,134 @@
+[
+  {
+    "id": "video",
+    "name": {
+      "ru": "Максимальное качество",
+      "en": "Best quality"
+    },
+    "description": {
+      "ru": "Лучшее доступное видео и аудио, исходный контейнер.",
+      "en": "Best available video and audio, original container."
+    }
+  },
+  {
+    "id": "h264",
+    "name": {
+      "ru": "Совместимый MP4",
+      "en": "Compatible MP4"
+    },
+    "description": {
+      "ru": "H.264 + AAC; строгий выбор совместимых потоков.",
+      "en": "H.264 + AAC; strict compatible streams."
+    }
+  },
+  {
+    "id": "4k",
+    "name": {
+      "ru": "4K",
+      "en": "4K"
+    },
+    "description": {
+      "ru": "До 2160p.",
+      "en": "Up to 2160p."
+    }
+  },
+  {
+    "id": "1080",
+    "name": {
+      "ru": "Full HD",
+      "en": "Full HD"
+    },
+    "description": {
+      "ru": "До 1080p.",
+      "en": "Up to 1080p."
+    }
+  },
+  {
+    "id": "720",
+    "name": {
+      "ru": "Экономия места",
+      "en": "Save space"
+    },
+    "description": {
+      "ru": "До 720p.",
+      "en": "Up to 720p."
+    }
+  },
+  {
+    "id": "audio",
+    "name": {
+      "ru": "Аудио WAV",
+      "en": "WAV audio"
+    },
+    "description": {
+      "ru": "WAV, как в исходной конфигурации.",
+      "en": "WAV, as in the original configuration."
+    }
+  },
+  {
+    "id": "mp3",
+    "name": {
+      "ru": "Музыка MP3",
+      "en": "MP3 audio"
+    },
+    "description": {
+      "ru": "MP3, 320 кбит/с.",
+      "en": "MP3, 320 kbps."
+    }
+  },
+  {
+    "id": "auto",
+    "name": {
+      "ru": "Автомобильный",
+      "en": "Car video"
+    },
+    "description": {
+      "ru": "H.264/AAC, 720p, FFprobe, нормализация.",
+      "en": "H.264/AAC, 720p, FFprobe, normalization."
+    }
+  },
+  {
+    "id": "playlist",
+    "name": {
+      "ru": "Плейлисты",
+      "en": "Playlists"
+    },
+    "description": {
+      "ru": "Папка плейлиста и нумерация файлов.",
+      "en": "Playlist folder and numbered filenames."
+    }
+  },
+  {
+    "id": "subs",
+    "name": {
+      "ru": "Субтитры",
+      "en": "Subtitles"
+    },
+    "description": {
+      "ru": "Субтитры без видео.",
+      "en": "Subtitles without video."
+    }
+  },
+  {
+    "id": "stable",
+    "name": {
+      "ru": "Нестабильная сеть",
+      "en": "Unstable network"
+    },
+    "description": {
+      "ru": "H.264, тайм-ауты и повторы.",
+      "en": "H.264, timeouts and retries."
+    }
+  },
+  {
+    "id": "formats",
+    "name": {
+      "ru": "Список форматов",
+      "en": "List formats"
+    },
+    "description": {
+      "ru": "Форматы без скачивания.",
+      "en": "List formats without downloading."
+    }
+  }
+]
