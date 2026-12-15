@@ -44,10 +44,14 @@ foreach($name in $files){
 $parts=@([Environment]::GetEnvironmentVariable('Path','User') -split ';' | Where-Object {$_})
 if($tools -notin $parts){[Environment]::SetEnvironmentVariable('Path',((@($tools)+$parts) -join ';'),'User')}
 $env:Path="$tools;$env:Path"
-foreach($command in @('yt-dlp','ffmpeg','ffprobe','deno')){
-    & $command --version 2>$null
-    if($LASTEXITCODE -ne 0 -and $command -in @('ffmpeg','ffprobe')){& $command -version | Select-Object -First 1}
-}
+& yt-dlp --version
+if($LASTEXITCODE -ne 0){throw 'yt-dlp version check failed'}
+& ffmpeg -version | Select-Object -First 1
+if($LASTEXITCODE -ne 0){throw 'FFmpeg version check failed'}
+& ffprobe -version | Select-Object -First 1
+if($LASTEXITCODE -ne 0){throw 'FFprobe version check failed'}
+& deno --version
+if($LASTEXITCODE -ne 0){throw 'Deno version check failed'}
 Write-Host "Installed profiles in: $tools"
 Write-Host "Downloads: $outDir"
 if(Test-Path -LiteralPath $backup){Write-Host "Backup: $backup"}

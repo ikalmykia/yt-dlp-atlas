@@ -1,0 +1,38 @@
+name: Build and publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: yt-dlp-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: for f in assets/*.js; do node --check "$f" || exit 1; done; node --test tests/*.test.cjs
+      - name: Validate generated PowerShell syntax
+        run: |
+          mkdir -p /tmp/yt-atlas-check
+          node -e 'const fs=require("fs"),g=require("./assets/generator.js"),t=Object.fromEntries(Object.entries({setup:"setup.ps1",dispatch:"yt.ps1",auto:"yt-auto.ps1",update:"update.ps1"}).map(([k,v])=>[k,fs.readFileSync("templates/"+v,"utf8")]));for(const [k,v] of Object.entries(g.bundle(g.preset(require("./data/presets.json").at(-1)),t)))fs.writeFileSync("/tmp/yt-atlas-check/"+k,v)'
+          pwsh -NoProfile -Command 'Get-ChildItem /tmp/yt-atlas-check/*.ps1 | ForEach-Object { $tokens=$null; $errors=$null; [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$tokens,[ref]$errors); if($errors.Count){$errors | Format-List; throw "Script syntax error: $_"} }'
+      - uses: actions/configure-pages@v5
+      - run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r assets data templates _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
